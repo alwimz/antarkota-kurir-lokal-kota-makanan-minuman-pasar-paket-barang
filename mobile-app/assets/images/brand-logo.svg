@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" fill="none">
+  <defs>
+    <linearGradient id="akBlueGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F296B"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="akOrangeGrad" x1="18" y1="10" x2="42" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem Icon -->
+  <rect x="4" y="4" width="48" height="48" rx="14" fill="url(#akBlueGrad)"/>
+  <!-- Speed Motion Lines -->
+  <path d="M11 20H18M9 26H17M12 32H19" stroke="#93C5FD" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Express Box + Pin Silhouette -->
+  <path d="M29 12L42 18.5V31.5L29 38L18 32.5V19.5L29 12Z" fill="url(#akOrangeGrad)"/>
+  <path d="M29 12L42 18.5L29 25L18 19.5L29 12Z" fill="#FDBA74"/>
+  <path d="M29 25V38L42 31.5V18.5L29 25Z" fill="#EA580C"/>
+  <!-- City Route Arc -->
+  <path d="M21 41C25.5 44 33.5 44 39 40.5" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Wordmark -->
+  <text x="64" y="34" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.6" fill="#0F172A">Antar<tspan fill="#1D4ED8">Kota</tspan></text>
+  <text x="65" y="47" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-weight="600" font-size="9.5" letter-spacing="1.2" fill="#F97316">KURIR LOKAL EXPRESS</text>
+</svg>

@@ -1,0 +1,96 @@
+{
+  "verdict": "PASS",
+  "auditor": "Ikram (Security & Code Auditor — Audit Ulang Pasca-Revisi #5)",
+  "iteration": 8,
+  "audited_at": "2026-12-02T21:11:30+08:00",
+  "audit_findings": [
+    {
+      "id": "AUD-01",
+      "category": "reliability",
+      "severity": "high",
+      "owner": "Alif",
+      "title": "Validasi Email Unik Case-Sensitive Menyebabkan HTTP 500 SQLSTATE[23000] Saat Registrasi",
+      "description": "RegisterCustomerRequest dan RegisterCourierRequest memakai rule 'unique:users,email' sebelum normalisasi lowercase. Di SQLite, 'RAKA@antarkota.id' lolos validasi unique (case-sensitive) lalu controller memanggil strtolower() sehingga INSERT menabrak constraint UNIQUE users.email dan menghasilkan HTTP 500 (terbukti pada live E2E POST /api/v1/auth/register dengan stack trace 43 KB di storage/logs/laravel.log).",
+      "file_ref": "app/Http/Requests/RegisterCustomerRequest.php:18; app/Http/Requests/RegisterCourierRequest.php:18; app/Http/Controllers/Api/V1/AuthController.php:25,55",
+      "recommendation": "Tambahkan prepareForValidation() di RegisterCustomerRequest dan RegisterCourierRequest untuk menormalkan email dengan strtolower(trim(...)) dan phone sebelum rule unique dijalankan, lalu tambahkan Feature test registrasi email duplikat beda kapitalisasi agar mengembalikan 422.",
+      "status": "fixed"
+    },
+    {
+      "id": "AUD-02",
+      "category": "access_control",
+      "severity": "high",
+      "owner": "Alif",
+      "title": "Kurir Berstatus suspended/rejected Masih Bisa Login Ulang & Memajukan Order / Top-Up via API",
+      "description": "AdminManagementController::suspendCourier() mengubah verification_status menjadi 'suspended' dan mencabut token lama tanpa menonaktifkan users.is_active. AuthController::login tetap menerbitkan token baru untuk kurir suspended/rejected, sementara CourierOrderService::markPickup(), markInTransit(), completeOrder() dan CourierWalletController::storeTopup() tidak memeriksa apakah verification_status === 'active'.",
+      "file_ref": "app/Http/Controllers/Api/V1/AuthController.php:108-127; app/Services/CourierOrderService.php:72-185; app/Http/Controllers/Api/V1/CourierWalletController.php:69-95",
+      "recommendation": "Kunci CourierProfile::where('user_id', $courier->id)->lockForUpdate() di CourierOrderService::markPickup(), markInTransit(), dan completeOrder() serta tolak dengan 403 (COURIER_SUSPENDED / COURIER_NOT_VERIFIED) bila verification_status !== 'active'. Tolak juga storeTopup() untuk status suspended/rejected dan tambahkan Feature test regresi.",
+      "status": "fixed"
+    },
+    {
+      "id": "AUD-03",
+      "category": "security",
+      "severity": "medium",
+      "owner": "Alif",
+      "title": "Verifikasi PIN 4-Digit Tanpa Pembatasan/Log Percobaan Gagal & File Bukti Yatim Saat Gagal",
+      "description": "CourierOrderService::completeOrder() tidak membatasi atau mencatat percobaan PIN salah per order (berlawanan dengan PRD 3.3 'jika salah -> 422 + catat log percobaan'). Selain itu markPickup() (baris 74) dan completeOrder() (baris 141) menyimpan file ke disk sebelum DB::transaction memvalidasi status dan PIN, menyisakan file yatim saat gagal 409/422.",
+      "file_ref": "app/Services/CourierOrderService.php:74,141,153-160",
+      "recommendation": "Tambahkan RateLimiter percobaan PIN per (courier_id, order_id) (mis. maks 5 kali/15 menit -> 429) dan catat percobaan PIN gagal ke log audit, serta pindahkan storeSanitizedImage() setelah validasi domain berhasil atau hapus file pada rollback/exception.",
+      "status": "fixed"
+    },
+    {
+      "id": "AUD-04",
+      "category": "mobile_security",
+      "severity": "medium",
+      "owner": "Iwar",
+      "title": "Global android:usesCleartextTraffic=\"true\" di AndroidManifest.xml",
+      "description": "AndroidManifest.xml mengaktifkan cleartextTraffic secara global untuk semua host pada aplikasi Android alih-alih membatasi HTTP hanya ke host simulator/LAN lokal melalui network_security_config.xml.",
+      "file_ref": "mobile-app/android/app/src/main/AndroidManifest.xml:8",
+      "recommendation": "Buat mobile-app/android/app/src/main/res/xml/network_security_config.xml dengan base-config cleartextTrafficPermitted=\"false\" dan domain-config cleartextTrafficPermitted=\"true\" hanya untuk localhost, 127.0.0.1, dan 10.0.2.2, lalu gunakan android:networkSecurityConfig=\"@xml/network_security_config\" di AndroidManifest.xml.",
+      "status": "fixed"
+    },
+    {
+      "id": "AUD-05",
+      "category": "concurrency",
+      "severity": "medium",
+      "owner": "Alif",
+      "title": "Race Condition Konkuren Idempotency-Key di OrderService::createOrder",
+      "description": "OrderService::createOrder() memeriksa existing idempotency_key di awal transaksi sebelum INSERT. Bila dua request paralel dengan Idempotency-Key yang sama masuk bersamaan sebelum commit pertama, request kedua melempar UniqueConstraintViolationException (500). Selain itu unique index idempotency_key masih global lintas user.",
+      "file_ref": "app/Services/OrderService.php:35-44,108,123; database/migrations/2026_12_02_063000_create_antarkota_tables.php:92",
+      "recommendation": "Tangkap UniqueConstraintViolationException pada createOrder() ketika idempotency_key diisi lalu query ulang order milik customer tersebut, dan ubah unique index menjadi komposit (customer_id, idempotency_key).",
+      "status": "fixed"
+    },
+    {
+      "id": "AUD-06",
+      "category": "architecture",
+      "severity": "low",
+      "owner": "Alif",
+      "title": "Duplikasi Registrasi AuthController vs WebAuthController & Query Non-Agregat di Dashboard",
+      "description": "AuthController dan WebAuthController menduplikasi logika transaksi pembuatan akun customer/courier, dan AdminDashboardController::index() memuat seluruh record Order hari ini dengan ->get() ke memori hanya untuk menghitung jumlah per service_type.",
+      "file_ref": "app/Http/Controllers/Api/V1/AuthController.php:18-86; app/Http/Controllers/Web/WebAuthController.php:69-132; app/Http/Controllers/Admin/AdminDashboardController.php:16-20",
+      "recommendation": "Ekstrak logika registrasi ke App\\Services\\AuthService dan gunakan SQL groupBy/selectRaw di AdminDashboardController::index().",
+      "status": "fixed"
+    },
+    {
+      "id": "REV5-01",
+      "category": "visual_asset",
+      "severity": "high",
+      "owner": "Winda",
+      "title": "hero-courier-mascot.png Masih Memiliki Latar Langit & Gedung Biru Persegi Opak (Belum Alpha Cutout Penuh)",
+      "description": "Pemeriksaan pixel RGBA PNG dan screenshot live (docs/audit-ui/desktop-01-home.png, desktop-03-login.png, mobile-app-mobile-entry.png, mobile-app-landscape-entry.png, mobile-app-desktop-entry.png) membuktikan hero-courier-mascot.png di public/images/antarkota/ dan mobile-app/assets/images/ (1020x1000, md5 141cd554) baru transparan 3.7% di keempat sudut membulat saja. Area langit biru muda (#5B8AF0), siluet gedung, dan jalan putih di belakang maskot masih solid opak (96.3% opak) sehingga tampil sebagai kotak/stiker persegi berbingkai di atas gradien Royal Cobalt Hero Web (/), halaman Login Web (/login), dan Onboarding Mobile.",
+      "file": "public/images/antarkota/hero-courier-mascot.png; mobile-app/assets/images/hero-courier-mascot.png",
+      "fix": "Ekstrak/regenerasi hero-courier-mascot.png menjadi PNG RGBA transparent alpha cutout penuh (background langit biru, gedung, dan jalan putih di belakang maskot kurir + skuter dihapus 100% menjadi alpha=0, hanya tersisa karakter kurir, skuter, dan drop shadow halus di bawah roda), pastikan >= 35% piksel kanvas transparan dengan alpha(0,0,0,0) di seluruh tepi luar, lalu salin file identik ke public/images/antarkota/hero-courier-mascot.png dan mobile-app/assets/images/hero-courier-mascot.png.",
+      "status": "fixed"
+    },
+    {
+      "id": "REV5-02",
+      "category": "mobile_ui_build",
+      "severity": "medium",
+      "owner": "Iwar",
+      "title": "Wrapper BoxShadow/ClipRRect di OnboardingScreen & Rebuild Flutter Web Setelah Maskot Transparan Masuk",
+      "description": "Pada mobile-app/lib/presentation/screens/onboarding_screen.dart baris 106-118 (_buildPortrait) dan 150-156 (_buildLandscape), Image.asset('assets/images/hero-courier-mascot.png') masih dibungkus Container(borderRadius: 28, boxShadow: AppColors.floatingShadow) dan ClipRRect yang akan menimbulkan bayangan kotak persegi di sekitar maskot setelah background PNG dibuat transparan. Selain itu mobile-app/build/web wajib di-build ulang pasca aset hero-courier-mascot.png transparan dari Winda tersedia.",
+      "file": "mobile-app/lib/presentation/screens/onboarding_screen.dart",
+      "fix": "Hapus pembungkus Container(boxShadow: AppColors.floatingShadow, borderRadius: 28) dan ClipRRect pada hero-courier-mascot.png di OnboardingScreen (_buildPortrait baris 106-118 dan _buildLandscape baris 150-156) agar maskot cutout transparan menyatu langsung dengan gradien Cobalt & AuthSkylineBackdrop, lalu setelah Winda memperbarui mobile-app/assets/images/hero-courier-mascot.png jalankan flutter analyze, flutter test --no-pub --timeout 30s, flutter build web --release --no-web-resources-cdn, dan audit_mobile_fast.mjs.",
+      "status": "fixed"
+    }
+  ]
+}

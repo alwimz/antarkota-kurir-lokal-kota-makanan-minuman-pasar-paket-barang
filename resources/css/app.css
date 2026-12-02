@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('/fonts/PlusJakartaSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('/fonts/PlusJakartaSans-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('/fonts/PlusJakartaSans-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('/fonts/PlusJakartaSans-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: url('/fonts/PlusJakartaSans-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --color-cobalt-900: #0F296B;
+    --color-cobalt-700: #1D4ED8;
+    --color-cobalt-600: #2563EB;
+    --color-express-500: #F97316;
+    --color-express-600: #EA580C;
+    --color-mint-600: #059669;
+    --color-canvas: #F4F6FA;
+}
+
+@layer base {
+    html {
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: #F4F6FA;
+        color: #0F172A;
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+.shadow-card {
+    box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.07), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+}
+
+.shadow-floating {
+    box-shadow: 0 18px 42px -10px rgba(15, 41, 107, 0.16), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+}
+
+.shadow-cta {
+    box-shadow: 0 10px 24px -4px rgba(29, 78, 216, 0.30);
+}
+
+.shadow-orange-cta {
+    box-shadow: 0 10px 24px -4px rgba(249, 115, 22, 0.35);
+}
+
+.grad-cobalt {
+    background: linear-gradient(135deg, #0F296B 0%, #1D4ED8 62%, #2563EB 100%);
+}
+
+.grad-promo {
+    background: linear-gradient(135deg, #0F296B 0%, #1D4ED8 55%, #F97316 125%);
+}
+
+.grad-orange {
+    background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.ak-input {
+    width: 100%;
+    border-radius: 0.875rem;
+    background-color: #F1F5F9;
+    padding: 0.72rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #0F172A;
+    border: 2px solid transparent;
+    transition: all 150ms ease;
+}
+
+.ak-input:focus {
+    outline: none;
+    background-color: #FFFFFF;
+    border-color: #1D4ED8;
+    box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.10);
+}

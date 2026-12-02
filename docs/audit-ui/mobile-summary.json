@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "mobile_type": "flutter",
+  "mobile_dir": "mobile-app",
+  "asset_files_count": 17,
+  "rich_raster_assets_count": 15,
+  "audio_assets_count": 0,
+  "ui_source_files_count": 56,
+  "auto_mobile_score": 100,
+  "auto_issues": []
+}

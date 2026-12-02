@@ -1,0 +1,177 @@
+{
+  "ok": true,
+  "mode": "web_app",
+  "base_url": "http://127.0.0.1:18912",
+  "audited_routes": 17,
+  "auto_visual_score": 100,
+  "auto_issues": [],
+  "mobile_auto_screenshots": [],
+  "mobile_form_steps_captured": [],
+  "console_errors": [],
+  "failed_requests": [],
+  "pages": [
+    {
+      "route": "/",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-01-home.png",
+      "tablet_screenshot": "docs/audit-ui/tablet-01-home.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-01-home.png"
+    },
+    {
+      "route": "/track",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-02-track.png",
+      "tablet_screenshot": "docs/audit-ui/tablet-02-track.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-02-track.png"
+    },
+    {
+      "route": "/login",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-03-login.png",
+      "tablet_screenshot": "docs/audit-ui/tablet-03-login.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-03-login.png"
+    },
+    {
+      "route": "/register",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-04-register.png",
+      "tablet_screenshot": "docs/audit-ui/tablet-04-register.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-04-register.png"
+    },
+    {
+      "route": "/daftar-kurir",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-05-daftar-kurir.png",
+      "tablet_screenshot": "docs/audit-ui/tablet-05-daftar-kurir.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-05-daftar-kurir.png"
+    },
+    {
+      "route": "/mitra-kurir/status",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-06-mitra-kurir-status.png",
+      "tablet_screenshot": "docs/audit-ui/tablet-06-mitra-kurir-status.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-06-mitra-kurir-status.png"
+    },
+    {
+      "route": "/pesan",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-07-pesan.png",
+      "tablet_screenshot": "docs/audit-ui/tablet-07-pesan.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-07-pesan.png"
+    },
+    {
+      "route": "/pesanan",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-08-pesanan.png",
+      "tablet_screenshot": "docs/audit-ui/tablet-08-pesanan.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-08-pesanan.png"
+    },
+    {
+      "route": "/admin",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-09-admin.png",
+      "tablet_screenshot": "docs/audit-ui/tablet-09-admin.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-09-admin.png"
+    },
+    {
+      "route": "/admin/dashboard",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-10-admin-dashboard.png",
+      "tablet_screenshot": "docs/audit-ui/tablet-10-admin-dashboard.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-10-admin-dashboard.png"
+    },
+    {
+      "route": "/admin/orders",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-11-admin-orders.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-11-admin-orders.png"
+    },
+    {
+      "route": "/admin/zones",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-12-admin-zones.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-12-admin-zones.png"
+    },
+    {
+      "route": "/admin/couriers",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-13-admin-couriers.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-13-admin-couriers.png"
+    },
+    {
+      "route": "/admin/finance",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-14-admin-finance.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-14-admin-finance.png"
+    },
+    {
+      "route": "/admin/promos",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-15-admin-promos.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-15-admin-promos.png"
+    },
+    {
+      "route": "/admin/customers",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-16-admin-customers.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-16-admin-customers.png"
+    },
+    {
+      "route": "/admin/settings",
+      "desktop": {},
+      "tablet": {},
+      "landscape": null,
+      "mobile": {},
+      "desktop_screenshot": "docs/audit-ui/desktop-17-admin-settings.png",
+      "mobile_screenshot": "docs/audit-ui/mobile-17-admin-settings.png"
+    }
+  ]
+}

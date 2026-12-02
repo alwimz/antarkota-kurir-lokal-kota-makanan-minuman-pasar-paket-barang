@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" fill="none">
+  <defs>
+    <linearGradient id="akLightIconBg" x1="4" y1="4" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="akLightOrange" x1="18" y1="10" x2="42" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem Icon -->
+  <rect x="4" y="4" width="48" height="48" rx="14" fill="url(#akLightIconBg)" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M11 20H18M9 26H17M12 32H19" stroke="#E0F2FE" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M29 12L42 18.5V31.5L29 38L18 32.5V19.5L29 12Z" fill="url(#akLightOrange)"/>
+  <path d="M29 12L42 18.5L29 25L18 19.5L29 12Z" fill="#FFEDD5"/>
+  <path d="M29 25V38L42 31.5V18.5L29 25Z" fill="#EA580C"/>
+  <path d="M21 41C25.5 44 33.5 44 39 40.5" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Wordmark Light -->
+  <text x="64" y="34" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-weight="800" font-size="25" letter-spacing="-0.6" fill="#FFFFFF">Antar<tspan fill="#FDBA74">Kota</tspan></text>
+  <text x="65" y="47" font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif" font-weight="600" font-size="9.5" letter-spacing="1.2" fill="#BFDBFE">KURIR LOKAL EXPRESS</text>
+</svg>

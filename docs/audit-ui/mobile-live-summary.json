@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "mode": "flutter_web_mobile",
+  "base_url": "http://127.0.0.1:18912/?api_base_url=http%3A%2F%2F127.0.0.1%3A18913",
+  "audited_routes": 1,
+  "auto_visual_score": 100,
+  "auto_issues": [],
+  "mobile_auto_screenshots": [
+    "mobile-app-auto-auth.png",
+    "mobile-app-auto-customer-home.png",
+    "mobile-app-auto-tab-tab-2.png",
+    "mobile-app-auto-tab-tab-3.png",
+    "mobile-app-auto-tab-tab-4.png",
+    "mobile-app-auto-form-step1.png",
+    "mobile-app-auto-form-step2.png",
+    "mobile-app-auto-form-step3.png"
+  ],
+  "mobile_form_steps_captured": [
+    "step1",
+    "step2"
+  ],
+  "console_errors": [],
+  "failed_requests": [],
+  "pages": [
+    {
+      "route": "",
+      "desktop": {},
+      "tablet": null,
+      "landscape": {},
+      "mobile": {},
+      "mobile_screenshot": "docs/audit-ui/mobile-app-mobile-entry.png",
+      "landscape_screenshot": "docs/audit-ui/mobile-app-landscape-entry.png",
+      "desktop_screenshot": "docs/audit-ui/mobile-app-desktop-entry.png"
+    }
+  ]
+}
